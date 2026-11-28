@@ -14,7 +14,38 @@
   "cover": "/assets/digital-tools-cover.svg",
   "backHref": "../index.html#projects",
   "backLabel": "← BACK TO PORTFOLIO DIRECTORY",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/getothechopa-studio-home.jpg",
+      "alt": "Getothechopa studio home with audio selection and detection presets",
+      "caption": "Studio and detection presets",
+      "detail": "Choose an audio file or resume a saved session."
+    },
+    {
+      "image": "/assets/getothechopa-saved-session.jpg",
+      "alt": "Saved Getothechopa session with waveform, split markers, and clip selections",
+      "caption": "Waveform and saved sessions",
+      "detail": "Review splits, import a CUE sheet, and retain edits when resuming."
+    },
+    {
+      "image": "/assets/getothechopa-edit-split.jpg",
+      "alt": "Manual split editor showing a timecode entry dialog",
+      "caption": "Precise split editing",
+      "detail": "Set cue positions using a consistent timeline timecode."
+    },
+    {
+      "image": "/assets/getothechopa-rename-clip.jpg",
+      "alt": "Getothechopa rename clip dialog with a custom filename",
+      "caption": "Custom clip names",
+      "detail": "Rename each exported track before saving."
+    },
+    {
+      "image": "/assets/getothechopa-free-export.jpg",
+      "alt": "Getothechopa free export screen with WAV and M4A or AAC format choices",
+      "caption": "Free audio export",
+      "detail": "Export selected clips as WAV or compact M4A / AAC."
+    }
+  ],
   "body": "<figure class=\"project-media project-hero\"><img src=\"/assets/digital-tools-cover.svg\" alt=\"Abstract interface artwork representing creative software, plugins and apps\" loading=\"eager\"></figure><section class=\"project-copy\"><h2>GETOTHECHOPA · OFFLINE AUDIO STUDIO</h2><div><p>Getothechopa is a free Android app for working with long audio recordings. Analyze a mix to suggest song boundaries, fine-tune splits on the waveform, import a single-file CUE sheet, then preview, rename and export tracks as WAV or compact M4A / AAC.</p><p>It also includes a local music player with customizable playlists, shuffle, equalizer controls and playback controls for the lock screen and notifications. Audio processing and playback work on the device.</p></div></section><section class=\"app-download\" aria-labelledby=\"app-download-title\"><div><p class=\"eyebrow\">FREE ANDROID DOWNLOAD</p><h2 id=\"app-download-title\">Getothechopa 1.0.21</h2><p>Direct APK download · Android 8.0 or later · 11 MB</p></div><a class=\"app-download-link\" href=\"/assets/app-release.apk\" download=\"Getothechopa-1.0.21.apk\">Download APK <span>↓</span></a><p class=\"app-download-note\">This is a direct APK install, not a Google Play Store release. Android may ask you to allow installs from your browser.</p></section><a class=\"project-next\" href=\"../index.html#projects\"><span>BACK TO THE PORTFOLIO</span><strong>Explore all projects →</strong></a>",
   "titleLines": [
     "Digital Tools"
