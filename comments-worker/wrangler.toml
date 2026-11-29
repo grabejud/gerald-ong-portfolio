@@ -1,0 +1,14 @@
+name = "white-thunder-45bc"
+main = "src/index.js"
+compatibility_date = "2026-11-29"
+workers_dev = true
+
+[vars]
+# Change this to the exact origin that serves projects/digital-tools.html.
+ALLOWED_ORIGIN = "https://grabejud.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "getothechopa-comments"
+database_id = "50f4edab-b18d-47a6-aaf3-adef4062d0e5"
+
