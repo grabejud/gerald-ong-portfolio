@@ -74,7 +74,7 @@ export default {
       if (body.length < 2) return json({ error: 'Please write a comment first.' }, 400, headers);
       const started = Number(data.startedAt); if (!Number.isFinite(started) || Date.now() - started < 2500) return json({ error: 'Please take a moment before submitting.' }, 429, headers);
       const ip = await ipHash(request, env);
-      const recent = await env.DB.prepare("SELECT COUNT(*) AS count FROM comments WHERE ip_hash = ? AND created_at >= datetime('now', '-1 hour')").bind(ip).first();
+      const recent = await env.DB.prepare("SELECT COUNT(*) AS count FROM comments WHERE ip_hash = ? AND created_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 hour')").bind(ip).first();
       if (recent.count >= 5) return json({ error: 'Please wait before sending another comment.' }, 429, headers);
       await env.DB.prepare('INSERT INTO comments (id, name, body, ip_hash) VALUES (?, ?, ?, ?)').bind(randomId(), name, body, ip).run();
       return json({ ok: true, message: 'Thanks. Your comment is waiting for approval.' }, 201, headers);
@@ -82,7 +82,7 @@ export default {
     if (path === '/api/admin/login' && request.method === 'POST') {
       if (!sameWorkerOrigin(request)) return json({ error: 'Request origin is not allowed.' }, 403);
       const loginIp = await ipHash(request, env);
-      const attempts = await env.DB.prepare("SELECT COUNT(*) AS count FROM admin_login_attempts WHERE ip_hash = ? AND attempted_at >= datetime('now', '-15 minutes')").bind(loginIp).first();
+      const attempts = await env.DB.prepare("SELECT COUNT(*) AS count FROM admin_login_attempts WHERE ip_hash = ? AND attempted_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-15 minutes')").bind(loginIp).first();
       if (attempts.count >= 8) return json({ error: 'Too many sign-in attempts. Please wait 15 minutes.' }, 429);
       const data = await bodyJson(request);
       if (!data || !env.ADMIN_PASSWORD || !env.ADMIN_SESSION_SECRET || !constantTimeEqual(await hmac(env.ADMIN_SESSION_SECRET, String(data.password || '')), await hmac(env.ADMIN_SESSION_SECRET, env.ADMIN_PASSWORD))) {
@@ -109,3 +109,4 @@ export default {
     return json({ error: 'Not found.' }, 404, headers);
   }
 };
+
