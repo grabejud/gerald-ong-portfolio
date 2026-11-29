@@ -5,10 +5,11 @@ workers_dev = true
 
 [vars]
 # Change this to the exact origin that serves projects/digital-tools.html.
-ALLOWED_ORIGIN = "https://YOUR_SITE_ORIGIN"
+ALLOWED_ORIGIN = "https://grabejud.github.io"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "getothechopa-comments"
 # Replace with the database ID printed by `wrangler d1 create`.
 database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
