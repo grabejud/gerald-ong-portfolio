@@ -11,5 +11,5 @@ ALLOWED_ORIGIN = "https://grabejud.github.io"
 binding = "DB"
 database_name = "getothechopa-comments"
 # Replace with the database ID printed by `wrangler d1 create`.
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "50f4edab-b18d-47a6-aaf3-adef4062d0e5"
 
