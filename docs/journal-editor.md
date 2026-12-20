@@ -8,9 +8,7 @@ Open `/admin/`, choose Journal, edit the starter or create a post, upload a cove
 
 ## GitHub sign-in
 
-The existing Decap GitHub backend needs an OAuth provider. GitHub Pages alone cannot securely store a client secret. The simplest hosted route is Decap Turbo: connect this GitHub repository to one Turbo site, then set `backend.name` to `turbo-github` and `backend.turbo_site_id` to that site's UUID. Keep `branch: main`. The free one-site, one-seat tier may suit this personal portfolio; review the service terms and GitHub App repository permissions when connecting.
-
-Alternatively, a Cloudflare Worker OAuth proxy can retain the standard `github` backend. Its OAuth app credentials must be stored as Worker secrets, never committed.
+The editor uses the free Decap Turbo site connected to this GitHub repository. Sign in at `/admin/` with the Turbo account created with Google. The GitHub connection belongs to the Turbo site, and `admin/config.yml` records its site ID. No OAuth secret is committed.
 
 Ensure GitHub Pages is configured to deploy from GitHub Actions so CMS saves trigger the generated Journal pages and directory. The workflow already builds and deploys from main. Until authentication and Pages deployment source are confirmed, do not depend on /admin/ for production publishing.
 

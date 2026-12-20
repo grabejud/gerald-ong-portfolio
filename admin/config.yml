@@ -1,9 +1,7 @@
 backend:
-  name: github
-  repo: grabejud/gerald-ong-portfolio
+  name: turbo-github
+  turbo_site_id: 47a8f720-50bd-4ac3-9d8d-455baaefa339
   branch: main
-  # After deploying an OAuth proxy, set base_url to its HTTPS origin and
-  # auth_endpoint to the route implemented by that proxy (usually "auth").
 
 local_backend: true
 media_folder: "assets/uploads"
