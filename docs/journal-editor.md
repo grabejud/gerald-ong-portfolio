@@ -10,6 +10,6 @@ Open `/admin/`, choose Journal, edit the starter or create a post, upload a cove
 
 The editor uses the free Decap Turbo site connected to this GitHub repository. Sign in at `/admin/` with the Turbo account created with Google. The GitHub connection belongs to the Turbo site, and `admin/config.yml` records its site ID. No OAuth secret is committed.
 
-Ensure GitHub Pages is configured to deploy from GitHub Actions so CMS saves trigger the generated Journal pages and directory. The workflow already builds and deploys from main. Until authentication and Pages deployment source are confirmed, do not depend on /admin/ for production publishing.
+Each CMS save triggers the Pages workflow on main. The workflow builds the Journal and syncs public pages into the repository, supporting the current branch-based Pages source. It also uploads the generated site for GitHub Actions Pages deployment if that source is selected. Wait for the workflow to finish before checking the public Journal.
 
 The layout and accent settings apply to each journal post. Full visual drag-and-drop editing of the site requires a separate editor application; this initial setup provides structured visual choices without giving editors access to arbitrary site code.
