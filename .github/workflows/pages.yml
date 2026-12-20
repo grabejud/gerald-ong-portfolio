@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
 
 jobs:
@@ -20,6 +20,18 @@ jobs:
           node-version: 20
       - run: npm run build
       - run: npm test
+      - name: Sync published Journal pages into the repository
+        run: node tools/sync-journal.mjs
+      - name: Commit Journal pages for branch-based Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git add -A journal/
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Sync published Journal pages [skip ci]"
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
