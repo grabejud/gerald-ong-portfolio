@@ -62,7 +62,7 @@ collections:
       - { label: "Cover image", name: "cover", widget: "image", required: false }
       - { label: "Cover image description", name: "coverAlt", widget: "string", required: false }
       - { label: "Article", name: "body", widget: "markdown" }
-      - { label: "Published", name: "published", widget: "boolean", default: false, hint: "Drafts are excluded from the public journal." }
+      - { label: "Publication", name: "published", widget: "publish_action", default: false, required: false, hint: "Choose Publish when saved, then press Save. Drafts stay off the public site." }
       - { label: "Layout", name: "layout", widget: "select", options: ["wide", "editorial"], default: "wide", hint: "Choose the article width and image treatment." }
       - { label: "Accent colour", name: "accent", widget: "color", default: "#c6a582" }
       - { label: "Cover focal point", name: "coverPosition", widget: "select", options: ["center", "top", "bottom"], default: "center" }

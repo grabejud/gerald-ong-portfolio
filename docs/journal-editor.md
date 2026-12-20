@@ -4,7 +4,7 @@ The Journal page is linked from the portfolio homepage. Posts live in `content/j
 
 ## Editor
 
-Open `/admin/`, choose Journal, edit the starter or create a post, upload a cover image and write the article. Choose a layout, accent colour, and cover focal point. The Markdown editor shows a content preview. Leave Published off until the text and images are ready; only published records are built into the public journal.
+Open `/admin/`, choose Journal, edit the starter or create a post, upload a cover image and write the article. Choose a layout, accent colour, and cover focal point. The Markdown editor shows a content preview. Choose **Keep as draft** and press Save while editing. When ready, click **Publish when saved** and then **Save**. The site rebuilds, after which the post appears in the public Journal. Only published records are built into the public journal.
 
 ## GitHub sign-in
 
