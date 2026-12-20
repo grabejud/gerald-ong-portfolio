@@ -44,3 +44,27 @@ collections:
       - { label: "Published", name: "published", widget: "boolean", default: true }
       - { label: "Back link URL", name: "backHref", widget: "string", required: false }
       - { label: "Back link label", name: "backLabel", widget: "string", required: false }
+
+  - name: "journal"
+    label: "Journal"
+    label_singular: "Post"
+    folder: "content/journal"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "URL slug", name: "slug", widget: "string", hint: "Lowercase words joined by hyphens; keep unchanged after publishing." }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Topic", name: "topic", widget: "select", options: ["Design process", "Fabrication", "On site", "Research", "Studio update"] }
+      - { label: "Short introduction", name: "excerpt", widget: "text" }
+      - { label: "Cover image", name: "cover", widget: "image", required: false }
+      - { label: "Cover image description", name: "coverAlt", widget: "string", required: false }
+      - { label: "Article", name: "body", widget: "markdown" }
+      - { label: "Published", name: "published", widget: "boolean", default: false, hint: "Drafts are excluded from the public journal." }
+      - { label: "Layout", name: "layout", widget: "select", options: ["wide", "editorial"], default: "wide", hint: "Choose the article width and image treatment." }
+      - { label: "Accent colour", name: "accent", widget: "color", default: "#c6a582" }
+      - { label: "Cover focal point", name: "coverPosition", widget: "select", options: ["center", "top", "bottom"], default: "center" }

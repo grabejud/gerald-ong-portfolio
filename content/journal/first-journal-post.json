@@ -1,0 +1,14 @@
+{
+  "slug": "first-journal-post",
+  "title": "First journal post — replace this title",
+  "date": "2026-12-20",
+  "topic": "Studio update",
+  "excerpt": "Replace this with a short introduction before publishing.",
+  "cover": "",
+  "coverAlt": "",
+  "body": "Write about a recent project, material test, fabrication detail, or site lesson. Add images and captions that show your process.",
+  "published": false,
+  "layout": "wide",
+  "accent": "#c6a582",
+  "coverPosition": "center"
+}

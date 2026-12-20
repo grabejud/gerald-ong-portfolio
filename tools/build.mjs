@@ -121,4 +121,30 @@ for (const project of records) {
   await mkdir(path.join(output, 'projects'), { recursive: true });
   await writeFile(path.join(output, 'projects', `${project.slug}.html`), html);
 }
-console.log(`Built ${records.length} projects into dist/`);
+
+const journalDir = path.join(root, 'content/journal');
+const journalRecords = (await Promise.all((await readdir(journalDir)).filter(file => file.endsWith('.json'))
+  .map(async file => JSON.parse(await readFile(path.join(journalDir, file), 'utf8')))))
+  .filter(post => post.published === true)
+  .sort((a, b) => b.date.localeCompare(a.date));
+const journalStyle = '<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journal.css">';
+const journalHeader = '<header><a class="brand" href="../index.html">GERALD ONDE ONG</a><nav><a href="../index.html#work">Work</a><a href="../index.html#projects">Projects</a><a href="index.html" aria-current="page">Journal</a><a href="../index.html#contact">Contact</a></nav></header>';
+const journalCards = journalRecords.map(post => {
+  const cover = post.cover ? `<img src="${escape(siteAsset(post.cover, true))}" alt="${escape(post.coverAlt || post.title)}" loading="lazy">` : '<div class="journal-placeholder" aria-hidden="true"></div>';
+  return `<a class="journal-card" href="${escape(post.slug)}.html"><div class="journal-card-media">${cover}</div><div class="journal-card-copy"><p class="eyebrow">${escape(post.topic)} · <time datetime="${escape(post.date)}">${escape(post.date)}</time></p><h2>${escape(post.title)}</h2><p>${escape(post.excerpt)}</p><span>Read the story ↗</span></div></a>`;
+}).join('');
+const journalIndex = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal — Gerald Onde Ong</title><meta name="description" content="Design process, fabrication, installation and research notes by Gerald Onde Ong.">${journalStyle}</head><body>${journalHeader}<main class="journal-shell"><section class="journal-intro"><p class="eyebrow">NOTES FROM THE STUDIO</p><h1>Journal<span class="accent">.</span></h1><p>Recent work, decisions and observations from design through making and installation.</p></section><section class="journal-list" aria-label="Journal posts">${journalCards || '<div class="journal-empty"><h2>Stories are on the way.</h2><p>New notes from the studio will appear here.</p></div>'}</section></main><footer><div><p class="eyebrow">CONTACT</p><h2>Let’s talk about what’s next.</h2></div><div class="contacts"><a href="mailto:grabejud@yahoo.com">grabejud@yahoo.com</a><a href="../index.html">Back to portfolio ↗</a></div></footer></body></html>`;
+await mkdir(path.join(output, 'journal'), { recursive: true });
+await cp(path.join(root, 'journal.css'), path.join(output, 'journal.css'));
+await writeFile(path.join(output, 'journal', 'index.html'), journalIndex);
+for (const post of journalRecords) {
+  const layout = post.layout === 'editorial' ? 'editorial' : 'wide';
+  const accent = /^#[0-9a-fA-F]{6}$/.test(post.accent || '') ? post.accent : '#c6a582';
+  const position = ['center', 'top', 'bottom'].includes(post.coverPosition) ? post.coverPosition : 'center';
+  const cover = post.cover ? `<figure class="journal-cover"><img src="${escape(siteAsset(post.cover, true))}" alt="${escape(post.coverAlt || post.title)}"><figcaption>${escape(post.coverAlt || '')}</figcaption></figure>` : '';
+  const article = markdownToHtml(post.body).replace(/\bsrc="\/?assets\//g, 'src="../assets/');
+  const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(post.title)} — Gerald Onde Ong</title><meta name="description" content="${escape(post.excerpt)}">${journalStyle}</head><body class="journal-article ${layout}" style="--journal-accent:${accent};--cover-position:${position}">${journalHeader}<main class="journal-shell"><article><a class="journal-back" href="index.html">← All journal posts</a><div class="journal-article-heading"><p class="eyebrow">${escape(post.topic)} · <time datetime="${escape(post.date)}">${escape(post.date)}</time></p><h1>${escape(post.title)}</h1><p>${escape(post.excerpt)}</p></div>${cover}<div class="journal-body">${article}</div><a class="journal-back journal-end" href="index.html">← All journal posts</a></article></main></body></html>`;
+  await writeFile(path.join(output, 'journal', `${post.slug}.html`), page);
+}
+
+console.log(`Built ${records.length} projects and ${journalRecords.length} journal posts into dist/`);

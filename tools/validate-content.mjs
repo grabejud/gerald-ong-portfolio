@@ -33,6 +33,27 @@ if (!homepage) errors.push('generated homepage is missing');
 for (const { value } of records.filter(record => record.value.published !== false)) {
   if (!homepage.includes(`projects/${value.slug}.html`)) errors.push(`${value.slug}: missing from homepage directory`);
 }
+
+const journalDir = path.join(root, 'content/journal');
+const journalEntries = await Promise.all((await readdir(journalDir)).filter(file => file.endsWith('.json'))
+  .map(async file => ({ file, value: JSON.parse(await readFile(path.join(journalDir, file), 'utf8')) })));
+const journalSlugs = new Set();
+for (const { file, value } of journalEntries) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.slug ?? '')) errors.push(`${file}: invalid journal slug`);
+  if (journalSlugs.has(value.slug)) errors.push(`${file}: duplicate journal slug`);
+  journalSlugs.add(value.slug);
+  if (!value.title?.trim() || !value.excerpt?.trim() || !value.body?.trim()) errors.push(`${file}: missing journal content`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value.date ?? '')) errors.push(`${file}: invalid date`);
+  if (value.cover) {
+    const relative = value.cover.replace(/^\//, '');
+    try { await access(path.join(root, relative)); } catch { errors.push(`${file}: missing journal cover`); }
+  }
+  const generated = path.join(dist, 'journal', `${value.slug}.html`);
+  try { await access(generated); if (value.published !== true) errors.push(`${file}: draft appeared in public output`); }
+  catch { if (value.published === true) errors.push(`${file}: published post is missing`); }
+}
+try { await access(path.join(dist, 'journal', 'index.html')); } catch { errors.push('journal index is missing'); }
+if (!homepage.includes('href="journal/"')) errors.push('journal is missing from homepage navigation');
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
