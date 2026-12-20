@@ -113,7 +113,8 @@ for (const project of records) {
     const addition = `<div class="project-grid project-grid--gallery">${addedGallery.join('')}</div>`;
     body = next < 0 ? `${body}${addition}` : `${body.slice(0, next)}${addition}${body.slice(next)}`;
   }
-  const backHref = project.backHref || '../index.html#projects';
+  const legacyAnchors = { '#retail': '#directory-spatial', '#exhibitions': '#directory-experiential', '#water': '#directory-water', '#product': '#directory-product' };
+  const backHref = (project.backHref || '../index.html#projects').replace(/#(?:retail|exhibitions|water|product)$/, anchor => legacyAnchors[anchor]);
   const back = escape(backHref.startsWith('/') ? `../${backHref.slice(1)}` : backHref);
   const tags = (project.tags ?? []).map(tag => `<span>${escape(tag)}</span>`).join('');
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Gerald Onde Ong</title><meta name="description" content="${description}"><link rel="stylesheet" href="../style.css?v=20261112-digital"><link rel="stylesheet" href="../project.css"></head><body class="project-page"><main class="project-shell"><a class="project-back" href="${back}">${escape(project.backLabel || '← BACK TO THE PORTFOLIO DIRECTORY')}</a><div class="project-heading"><p class="project-kicker">${escape(project.kicker || project.category)}</p><h1 class="project-title">${displayTitle}</h1><div class="project-meta">${tags}</div></div><p class="project-lead">${escape(project.summary)}</p>${body}</main></body></html>`;
